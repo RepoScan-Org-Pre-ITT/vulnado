@@ -11,10 +11,12 @@ public class Cowsay {
     processBuilder.command("bash", "-c", cmd);
 
     StringBuilder output = new StringBuilder();
+    Process process = null;
+    BufferedReader reader = null;
 
     try {
-      Process process = processBuilder.start();
-      BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+      process = processBuilder.start();
+      reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
 
       String line;
       while ((line = reader.readLine()) != null) {
@@ -22,6 +24,14 @@ public class Cowsay {
       }
     } catch (Exception e) {
       e.printStackTrace();
+    } finally {
+      if (reader != null) {
+        try {
+          reader.close();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+      }
     }
     return output.toString();
   }
