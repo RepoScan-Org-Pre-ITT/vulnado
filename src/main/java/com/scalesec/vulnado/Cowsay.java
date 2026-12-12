@@ -15,10 +15,13 @@ public class Cowsay {
     try {
       Process process = processBuilder.start();
       BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-
-      String line;
-      while ((line = reader.readLine()) != null) {
-        output.append(line + "\n");
+      try {
+        String line;
+        while ((line = reader.readLine()) != null) {
+          output.append(line + "\n");
+        }
+      } finally {
+        reader.close();
       }
     } catch (Exception e) {
       e.printStackTrace();
